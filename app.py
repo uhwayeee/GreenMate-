@@ -573,14 +573,14 @@ elif menu == "植物库":
     ]
 
     for plant in default_plants:
-        with st.expander(f"🪴 {plant[0]}"):
+        with st.expander(f"🌿 {plant[0]}"):
             st.write(f"**植物类型：** {plant[1]}")
             st.write(f"**光照需求：** {plant[2]}")
             st.write(f"**浇水要求：** {plant[3]}")
             st.write(f"**适宜温度：** {plant[4]}")
             st.divider()
 
-            
+
 # ---------- 查看植物档案 ----------
 
 
