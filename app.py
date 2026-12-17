@@ -230,6 +230,18 @@ def get_all_plants():
     return plants
 
 
+def delete_plant(plant_name):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "DELETE FROM plants WHERE name = ?",
+        (plant_name,)
+    )
+
+    conn.commit()
+    conn.close()
+    
 def get_plant(name):
     conn = get_connection()
     cursor = conn.cursor()
@@ -1015,6 +1027,27 @@ elif menu == "编辑植物档案":
 
                     st.success(f"🌿「{selected_name}」的植物档案修改成功！")
 
+        with st.container(border=True):
+            st.markdown("### 🗑️ 删除植物档案")
+            st.warning("删除后，该植物档案将从共享植物库中移除。")
+
+            confirm_delete = st.checkbox(
+                f"我确认删除「{selected_name}」",
+                key="confirm_delete_plant"
+            )
+
+            if st.button(
+                "🗑️ 删除当前植物档案",
+                use_container_width=True,
+                type="secondary"
+            ):
+                if confirm_delete:
+                    delete_plant(selected_name)
+                    st.success(f"已删除「{selected_name}」！")
+                    st.rerun()
+                else:
+                    st.error("请先勾选确认框。")
+                    
 
 # ---------- 搜索植物 ----------
 
